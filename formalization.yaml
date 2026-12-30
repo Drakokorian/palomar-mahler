@@ -1,0 +1,132 @@
+version: v0.4
+project:
+  name: Three valuation laws for binary Mahler products
+  description: Three formulas give the exact divisibility orders of Hankel determinants from binary
+    Mahler products. Two give orders at two, including a shifted determinant, and one gives the
+    order at three.
+  authors:
+  - Daniel Cahill
+  license: MIT
+  responsible_maintainers:
+  - Daniel Cahill
+classification:
+  arxiv:
+  - math.NT
+  msc2020:
+  - 11C20
+sources:
+- title: Three valuation laws for binary Mahler products
+  authors:
+  - Daniel Cahill
+  id: https://hexagonmath.org/2612.12310v1
+  location: https://hexagonmath.org/2612.12310v1
+  type: paper
+  relationship: formalizes
+  note: Daniel Cahill directed the work. AI contributions are recorded under automation.
+  license: unknown
+  author_endorsement: participated
+- title: Nonvanishing of the Hankel determinants of Mahler products
+  id: https://arxiv.org/abs/2612.42464v1
+  type: paper
+  relationship: background
+  note: Han gives the normalization, particular instances for m = 4 and shifted cases at small distances.
+  authors:
+  - G.-N. Han
+- title: Expanded manuscript
+  id: https://github.com/GuoniuHan/mahlerhankel/blob/6029029c000933f10a6c16752549b6304736d0b7/mahlerhankel.pdf
+  type: paper
+  relationship: background
+  note: See the concluding questions on pages 273–274.
+  authors:
+  - G.-N. Han
+- title: Paperfolding and Catalan numbers
+  id: https://arxiv.org/abs/math/0406340
+  type: paper
+  relationship: background
+  note: Earlier related lacunary determinants.
+  authors:
+  - R. Bacher
+- title: A curious class of Hankel determinants
+  id: https://arxiv.org/abs/1803.05164
+  type: paper
+  relationship: background
+  note: Earlier related lacunary determinants.
+  authors:
+  - J. Cigler
+related_formalizations:
+- id: https://hexagonmath.org/src/2612.12310v1
+  relationship: adapts
+  note: The Lean 4.19.0 source was combined into one public module and ported to Lean 4.37.1. The
+    port qualifies arithmetic and matrix lemmas and updates induction syntax, coefficient identities
+    and simplifications.
+status:
+  scope: The comparison covers Han’s Conjectures 2.1, 2.3 and 2.5 for positive determinant sizes
+    with the polynomial congruences and parameter ranges in the statement. In 2.1 the parameter
+    m is a power of two at least four. In 2.5 it is three or a power of two. The general prime criterion
+    in the paper lies outside these claims.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6.2 Astra
+    - OpenAI GPT-6.3 Astra
+    - GPT-6
+    framework: OpenAI Codex
+    tool_setup: Lean 4.37.1 with Mathlib at 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf. Lean tactics
+      and kernel reduction, Lake builds, axiom inspection and Comparator.
+    cost:
+      wall_time: not tracked
+      spend_usd: not tracked
+      hardware: Apple silicon for the port. Earlier hardware not tracked.
+    prompting_notes: Preserve the hypotheses and conclusions of the preprint and verify the port
+      against an isolated statement.
+  spend_usd: not tracked
+  notes: The preprint credits OpenAI GPT-6.2 Astra and GPT-6.3 Astra for research, proof development,
+    Lean formalization, verification and writing. OpenAI Codex (GPT-6) packaged the proof for Lean
+    4.37.1, prepared the standalone statement and ran local checks. Daniel Cahill directed the research.
+    No independent human peer review or priority determination is claimed.
+fidelity:
+  divergences: The comparison covers Han’s Conjectures 2.1, 2.3 and 2.5 for positive determinant
+    sizes with the polynomial congruences and parameter ranges in the statement. In 2.1 the parameter
+    m is a power of two at least four. In 2.5 it is three or a power of two. The general prime criterion
+    in the paper lies outside these claims.
+review:
+  status: self-assessed
+  reviewers: []
+  notes: Automated local checks of the named declarations, including Lean and Nanoda replay. No
+    separate human review is asserted.
+alignment:
+  namespace: Dyadic
+  statements:
+  - source: Conjecture 2.1 for the ordinary determinant
+    lean: Dyadic.conjecture21
+    module: Solution
+    status: proved
+    note: The comparison covers Han’s Conjectures 2.1, 2.3 and 2.5 for positive determinant sizes
+      with the polynomial congruences and parameter ranges in the statement. In 2.1 the parameter
+      m is a power of two at least four. In 2.5 it is three or a power of two. The general prime
+      criterion in the paper lies outside these claims.
+  - source: Conjecture 2.3 for the congruence class modulo nine
+    lean: Han.conjecture23
+    module: Solution
+    status: proved
+    note: The comparison covers Han’s Conjectures 2.1, 2.3 and 2.5 for positive determinant sizes
+      with the polynomial congruences and parameter ranges in the statement. In 2.1 the parameter
+      m is a power of two at least four. In 2.5 it is three or a power of two. The general prime
+      criterion in the paper lies outside these claims.
+  - source: Conjecture 2.5 for the shifted determinant
+    lean: Dyadic.conjecture25
+    module: Solution
+    status: proved
+    note: The comparison covers Han’s Conjectures 2.1, 2.3 and 2.5 for positive determinant sizes
+      with the polynomial congruences and parameter ranges in the statement. In 2.1 the parameter
+      m is a power of two at least four. In 2.5 it is three or a power of two. The general prime
+      criterion in the paper lies outside these claims.
+acknowledgements: Lean contributors, Mathlib contributors, Comparator and Nanoda developers. Source
+  authors and AI assistance are listed above.
